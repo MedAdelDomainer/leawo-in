@@ -62,7 +62,7 @@ export const PRODUCTS: Product[] = [
       'Interface is functional rather than modern',
     ],
     faqs: [
-      { q: 'What is the price of Leawo Prof. Media 13 in India?', a: 'Leawo lists Prof. Media 13 at $229.95 (≈₹21,850 before any GST). The licence is paid in US dollars through 2Checkout, so the final rupee amount depends on your card’s exchange rate.' },
+      { q: 'What is the price of Leawo Prof. Media 13 in India?', a: 'Leawo lists Prof. Media 13 at $229.95 (≈₹21,850 before taxes). The licence is paid in US dollars through 2Checkout, so the final rupee amount depends on your card’s exchange rate.' },
       { q: 'Is Prof. Media worth it compared with buying modules separately?', a: 'If you need three or more tools (for example Blu-ray Ripper, DVD Creator and Video Converter), the bundle usually works out cheaper than separate licences and covers 4K UHD tools as well.' },
       { q: 'Does Prof. Media work on Windows 11 and Apple M-series Macs?', a: 'Yes. Leawo lists Windows 7 to 11 and macOS 10.13 onwards, including Apple M1, M2 and M3 Macs.' },
     ],
@@ -98,7 +98,7 @@ export const PRODUCTS: Product[] = [
     limits: ['Does not rip 4K UHD discs — use UHD Ripper for that', 'Free trial output is limited'],
     faqs: [
       { q: 'Can Leawo Blu-ray Ripper rip DVDs too?', a: 'Yes. Despite the name, it handles both Blu-ray and DVD discs, folders and ISO files.' },
-      { q: 'How much is Leawo Blu-ray Ripper in rupees?', a: 'The list price is $44.95, roughly ₹4,270 at ₹95 per dollar, before any GST added at checkout.' },
+      { q: 'How much is Leawo Blu-ray Ripper in rupees?', a: 'The list price is $44.95, roughly ₹4,270 at ₹95 per dollar, before any taxes added at checkout.' },
     ],
     related: ['prof-media', 'uhd-ripper', 'blu-ray-copy', 'dvd-ripper'],
   },

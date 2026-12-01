@@ -40,7 +40,9 @@ export const LINKS = {
 // ---------- Rupee conversion (approximate, for display only) ----------
 // Update from time to time. Leawo bills in USD; your bank converts at its own rate.
 export const INR_RATE = 95; // 1 USD ≈ ₹95 (Dec 2026)
-export const GST_NOTE = 'Indian GST (18%) on imported digital services may be added at checkout.';
+export const GST_NOTE = 'Taxes may apply at checkout.';
+// Detailed version, used only on the pricing page and payment guide
+export const GST_DETAIL = 'Indian GST (18%) on imported digital services may be added at checkout.';
 
 export function inr(usd: number): string {
   const v = Math.round((usd * INR_RATE) / 10) * 10;

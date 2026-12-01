@@ -4,7 +4,7 @@ import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import { PRODUCTS, type Product } from '../data/products';
 import { CATEGORIES } from '../data/categories';
-import { aff, inr, INR_RATE, GST_NOTE, LINKS } from '../data/site';
+import { aff, inr, INR_RATE, GST_DETAIL, LINKS } from '../data/site';
 import { faqSchema, webPageSchema } from '../lib/schema';
 const title = 'Leawo Price in India (2026) — All Products in ₹';
 const desc = `Leawo prices in Indian rupees for every product: Prof. Media ≈${inr(229.95)}, Blu-ray Ripper ≈${inr(44.95)}, DVD Ripper ≈${inr(29.95)}. GST, payment from India and saving tips.`;
@@ -21,7 +21,7 @@ const faqs = [
   <div class="wrap" style="margin-top:28px">
     <div class="narrow">
       <h1>Leawo price in India: every product in rupees</h1>
-      <p class="lead muted">Leawo sells in US dollars. This table converts the official list prices to rupees at about ₹{INR_RATE} per dollar so you can compare quickly. {GST_NOTE}</p>
+      <p class="lead muted">Leawo sells in US dollars. This table converts the official list prices to rupees at about ₹{INR_RATE} per dollar so you can compare quickly. {GST_DETAIL}</p>
     </div>
     {CATEGORIES.map((c) => {
       const rows: Product[] = paid.filter((p) => p.cat === c.slug);
