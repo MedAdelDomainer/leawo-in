@@ -1,0 +1,14 @@
+---
+import type { FAQ } from '../data/categories';
+interface Props { items: FAQ[]; title?: string }
+const { items, title = 'Frequently asked questions' } = Astro.props;
+---
+<section class="faq" id="faq">
+  <h2>{title}</h2>
+  {items.map((f, i) => (
+    <details open={i === 0}>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
+</section>

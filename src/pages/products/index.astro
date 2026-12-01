@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { PRODUCTS } from '../../data/products';
+import { CATEGORIES } from '../../data/categories';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+const title = 'All Leawo Software — Prices in ₹ & Reviews for India';
+const desc = `All ${PRODUCTS.length} Leawo programs reviewed for Indian users: DVD and Blu-ray tools, video converter, CleverGet, PhotoIns and more, with approximate rupee prices.`;
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Software', href: '/products/' }]}
+  schema={[webPageSchema(title, desc, '/products/', 'CollectionPage'), itemListSchema('Leawo software', PRODUCTS.map((p) => ({ name: p.name, href: `/products/${p.slug}/` })))]}>
+  <div class="wrap" style="margin-top:28px">
+    <h1>All Leawo software, explained for India</h1>
+    <p class="lead muted">Every major Leawo program with what it does, who it suits in India and its approximate price in rupees. Click a tool for the full review.</p>
+    {CATEGORIES.map((c) => {
+      const items = PRODUCTS.filter((p) => p.cat === c.slug);
+      return items.length > 0 && (
+        <section>
+          <h2><a href={`/category/${c.slug}/`} style="text-decoration:none;color:inherit">{c.name}</a></h2>
+          <div class="grid grid-3">{items.map((p) => <ProductCard p={p} />)}</div>
+        </section>
+      );
+    })}
+    <CTA />
+  </div>
+</Base>

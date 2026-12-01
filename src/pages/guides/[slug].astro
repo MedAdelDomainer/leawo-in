@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import BuyBox from '../../components/BuyBox.astro';
+import { getCollection, render } from 'astro:content';
+import { bySlug, type Product } from '../../data/products';
+import { aff, SITE } from '../../data/site';
+import { articleSchema, faqSchema, howToSchema } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('guides');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const d = post.data;
+const path = `/guides/${post.id}/`;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const nice = (x: Date) => x.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const rel = (d.related ?? []).map((s) => bySlug(s)).filter(Boolean) as Product[];
+const main = rel[0];
+const others = (await getCollection('guides')).filter((p) => p.id !== post.id).slice(0, 5);
+const h2 = headings.filter((h) => h.depth === 2);
+const schema: object[] = [articleSchema({ title: d.title, description: d.description, path, published: iso(d.published), modified: iso(d.updated) })];
+if (d.steps?.length) schema.push(howToSchema(d.title, d.steps));
+if (d.faqs?.length) schema.push(faqSchema(d.faqs));
+---
+<Base title={d.title} description={d.description} type="article" published={iso(d.published)} modified={iso(d.updated)}
+  crumbs={[{ name: 'Guides', href: '/guides/' }, { name: d.title, href: path }]} schema={schema}>
+  <div class="wrap layout-2" style="margin-top:28px">
+    <article class="prose">
+      <h1>{d.title}</h1>
+      <p class="meta-line">Updated {nice(d.updated)} · {SITE.name} editorial team</p>
+      {d.steps?.length && (
+        <div class="card" style="margin-bottom:1.5em">
+          <strong>Quick steps</strong>
+          <ol style="margin:.6em 0 0">{d.steps.map((s) => <li>{s}</li>)}</ol>
+        </div>
+      )}
+      <Content />
+      {d.faqs?.length && <FAQ items={d.faqs} />}
+      <p class="disclosure">This guide contains affiliate links to Leawo. We may earn a commission at no extra cost to you. Use these tools only with media you own or have rights to.</p>
+    </article>
+    <aside>
+      {h2.length > 2 && (
+        <nav class="card toc" aria-label="Table of contents">
+          <strong>In this guide</strong>
+          <ol>{h2.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      {main && <div style="margin-top:16px"><BuyBox p={main} /></div>}
+      {rel.length > 1 && (
+        <div class="card" style="margin-top:16px">
+          <h3>Tools in this guide</h3>
+          <ul style="padding-left:1.1em;margin:0">{rel.map((p) => <li><a href={`/products/${p.slug}/`}>{p.short}</a></li>)}</ul>
+        </div>
+      )}
+      <div class="card" style="margin-top:16px">
+        <h3>More guides</h3>
+        <ul style="padding-left:1.1em;margin:0">{others.map((o) => <li><a href={`/guides/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap">{main ? <CTA href={aff(main.path, main.sub ?? 'www')} label={`Try ${main.short} free`} /> : <CTA />}</div>
+</Base>

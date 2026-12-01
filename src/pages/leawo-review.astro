@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { LINKS, inr, SITE } from '../data/site';
+import { faqSchema, articleSchema } from '../lib/schema';
+const title = 'Leawo Review India (2026): Is Leawo Safe, Legit & Worth It?';
+const desc = 'Independent Leawo review for Indian users: safety, legitimacy, prices in rupees, Prof. Media vs single tools, pros and cons, and who should buy.';
+const path = '/leawo-review/';
+const faqs = [
+  { q: 'Is Leawo legit?', a: 'Leawo Software Co., Ltd. has sold multimedia software since 2006 (company figure) and processes orders through 2Checkout/Verifone, an established payment provider. It is a real, long-running software company.' },
+  { q: 'Is Leawo safe?', a: 'Installers downloaded from the official leawo.org site are the safe option. Most malware complaints around Leawo come from cracked versions shared on third-party sites.' },
+  { q: 'Is Leawo better than HandBrake?', a: 'HandBrake is free and excellent for converting unprotected video files. Leawo adds disc decryption, disc burning, menus and a simpler interface — useful if you work with commercial or region-coded discs you own.' },
+  { q: 'What does the free trial include?', a: 'Trial limits vary by product (for example, limited output length or watermarks). Test the exact job you need before buying.' },
+];
+const review = {
+  '@context': 'https://schema.org',
+  '@type': 'Review',
+  itemReviewed: { '@type': 'SoftwareApplication', name: 'Leawo Prof. Media 13', applicationCategory: 'MultimediaApplication', operatingSystem: 'Windows, macOS', offers: { '@type': 'Offer', price: '229.95', priceCurrency: 'USD' } },
+  reviewRating: { '@type': 'Rating', ratingValue: '4.2', bestRating: '5' },
+  author: { '@type': 'Organization', name: `${SITE.name} Editorial Team` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+---
+<Base title={title} description={desc} type="article" published="2026-12-01" modified="2026-12-01" crumbs={[{ name: 'Leawo review', href: path }]}
+  schema={[articleSchema({ title, description: desc, path, published: '2026-12-01', modified: '2026-12-01' }), review, faqSchema(faqs)]}>
+  <div class="wrap layout-2" style="margin-top:28px">
+    <article class="prose">
+      <h1>Leawo review for India: is it worth your money?</h1>
+      <p class="meta-line">Updated 1 December 2026 · {SITE.name} editorial team</p>
+      <div class="verdict">
+        <span class="score">4.2/5</span> <strong>Our verdict:</strong> Leawo is a legitimate, feature-rich toolkit for anyone in India who still owns DVDs and Blu-rays or needs to burn discs. It is strongest as a bundle (Prof. Media). Casual users who only convert files can start with cheaper single tools — or free alternatives.
+      </div>
+
+      <h2>What is Leawo?</h2>
+      <p>Leawo Software is a developer of multimedia tools founded in 2006 (company figure), best known for Blu-ray and DVD software. Its range now includes the <a href="/products/cleverget/">CleverGet</a> video downloaders, the <a href="/products/photoins/">PhotoIns</a> AI photo suite, iPhone utilities and PowerPoint converters. Programs run on Windows and macOS.</p>
+
+      <h2>Why Leawo is relevant in India</h2>
+      <ul>
+        <li><strong>Huge DVD legacy:</strong> Indian families have years of film and wedding DVDs that need digitising before the discs fail.</li>
+        <li><strong>Region codes:</strong> India is DVD region 5 and Blu-ray region C, so imported discs often will not play — Leawo’s tools handle region-coded discs you own.</li>
+        <li><strong>Wedding videos on DVD:</strong> many relatives still watch family functions on a DVD player; <a href="/products/dvd-creator/">DVD Creator</a> makes menu-driven discs.</li>
+        <li><strong>E-commerce sellers:</strong> AI background removal for marketplace product photos.</li>
+      </ul>
+
+      <h2>What we like</h2>
+      <ul class="check">
+        <li>Covers almost every disc job: rip, copy, burn, 4K UHD, Cinavia</li>
+        <li>180+ output formats and device presets (Leawo figure)</li>
+        <li>GPU acceleration on NVIDIA, AMD and Intel</li>
+        <li>Windows and Mac versions, including Apple silicon</li>
+        <li>Free Blu-ray Player and trials let you test first</li>
+      </ul>
+      <h2>What could be better</h2>
+      <ul>
+        <li>Prices are in dollars — about {inr(229.95)} for Prof. Media is a big spend in India</li>
+        <li>Many separate products and versions make choosing confusing (this site exists to help)</li>
+        <li>Interface feels dated compared with newer apps</li>
+        <li>CleverGet has no dedicated modules for major Indian OTT apps</li>
+      </ul>
+
+      <h2>Leawo price in India at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Product</th><th>Approx. ₹</th><th>For</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/products/dvd-ripper/">DVD Ripper</a></td><td class="inr">{inr(29.95)}</td><td>DVD to MP4</td></tr>
+          <tr><td><a href="/products/video-converter/">Video Converter</a></td><td class="inr">{inr(29.95)}</td><td>File conversion</td></tr>
+          <tr><td><a href="/products/blu-ray-ripper/">Blu-ray Ripper</a></td><td class="inr">{inr(44.95)}</td><td>Blu-ray/DVD to MP4</td></tr>
+          <tr><td><a href="/products/photoins/">PhotoIns</a></td><td class="inr">{inr(79.95)}</td><td>AI photos</td></tr>
+          <tr><td><a href="/products/prof-media/">Prof. Media 13</a></td><td class="inr">{inr(229.95)}</td><td>Everything for discs</td></tr>
+        </tbody>
+      </table></div>
+      <p><a href="/pricing/">Full price list in ₹ →</a></p>
+
+      <h2>Is Leawo safe and legal?</h2>
+      <p>The software itself is safe when downloaded from the official website. Legally, Leawo states its tools are for personal, non-commercial use and that it does not support piracy. In India, the Copyright Act, 1957 restricts circumventing technological protection measures (section 65A) and copying works without permission. Use Leawo for discs and media you own, home videos and content you have rights to.</p>
+
+      <h2>Who should buy Leawo?</h2>
+      <ul>
+        <li><strong>Buy Prof. Media</strong> if you have a big mixed disc collection or run a small video business.</li>
+        <li><strong>Buy a single tool</strong> if you have one job (e.g. DVD to MP4).</li>
+        <li><strong>Skip it</strong> if you only convert unprotected video files occasionally — try free tools first (see <a href="/alternatives/">alternatives</a>).</li>
+      </ul>
+      <FAQ items={faqs} />
+      <p class="disclosure">Affiliate disclosure: we may earn a commission if you buy through our links, at no extra cost to you. This does not change our verdict.</p>
+    </article>
+    <aside>
+      <div class="side-cta">
+        <h3 style="margin-top:0">Try Leawo free</h3>
+        <p class="small muted">Download the official trial and test it on your own discs or files.</p>
+        <a class="btn btn-primary btn-sm" href={LINKS.profMedia} rel="sponsored nofollow noopener" target="_blank">Prof. Media free trial</a>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Quick links</h3>
+        <ul style="padding-left:1.1em;margin:0">
+          <li><a href="/products/">All products</a></li><li><a href="/pricing/">Prices in ₹</a></li><li><a href="/coupon/">Coupon</a></li><li><a href="/alternatives/">Alternatives</a></li><li><a href="/free-download/">Free download</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <div class="wrap"><CTA href={LINKS.profMedia} /></div>
+</Base>

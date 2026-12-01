@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { webPageSchema, itemListSchema } from '../../lib/schema';
+const posts = (await getCollection('guides')).sort((a, b) => +b.data.updated - +a.data.updated);
+const title = 'Leawo Guides for India — DVD, Blu-ray, Video & Photo How-Tos';
+const desc = 'Step-by-step guides for Indian users: convert DVD to MP4, burn wedding videos to DVD, play Region A Blu-rays, compress videos for WhatsApp and more.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Guides', href: '/guides/' }]}
+  schema={[webPageSchema(title, desc, '/guides/', 'CollectionPage'), itemListSchema('Leawo guides', posts.map((p) => ({ name: p.data.title, href: `/guides/${p.id}/` })))]}>
+  <div class="wrap" style="margin-top:28px">
+    <h1>Guides &amp; how-tos</h1>
+    <p class="lead muted">Practical, India-focused tutorials for discs, video and photos.</p>
+    <div class="grid grid-3">
+      {posts.map((p) => <a class="card" href={`/guides/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a>)}
+    </div>
+  </div>
+</Base>

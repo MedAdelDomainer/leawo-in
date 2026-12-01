@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+import { webPageSchema } from '../lib/schema';
+const title = 'Contact';
+const desc = 'Contact Leawo.in for questions about this guide, corrections or partnerships.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Contact', href: '/contact/' }]} schema={[webPageSchema(title, desc, '/contact/', 'ContactPage')]}>
+  <div class="wrap narrow" style="margin-top:28px">
+    <h1>Contact us</h1>
+    <p class="muted">For questions about this guide, corrections or partnerships. <strong>For licence keys, orders, refunds or technical support, please contact Leawo directly</strong> — we cannot access your Leawo account.</p>
+    <form class="contact" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+      <input type="hidden" name="subject" value="New message from Leawo.in" />
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+      <div><label for="name">Name</label><input id="name" name="name" required /></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="email" required /></div>
+      <div><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <button class="btn btn-green" type="submit">Send message</button>
+    </form>
+  </div>
+</Base>

@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CATEGORIES } from '../../data/categories';
+import { PRODUCTS } from '../../data/products';
+import { itemListSchema, webPageSchema } from '../../lib/schema';
+const title = 'Best Leawo Software by Need — India Buying Guide';
+const desc = 'Find the best Leawo software for your task in India: DVD, Blu-ray, video conversion, downloads, AI photo tools, iPhone and PowerPoint.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Best for…', href: '/category/' }]}
+  schema={[webPageSchema(title, desc, '/category/', 'CollectionPage'), itemListSchema('Leawo categories', CATEGORIES.map((c) => ({ name: c.h1, href: `/category/${c.slug}/` })))]}>
+  <div class="wrap" style="margin-top:28px">
+    <h1>Best Leawo software for each job</h1>
+    <p class="lead muted">Pick what you want to do; we show the right Leawo tool and its price in rupees.</p>
+    <div class="grid grid-3">
+      {CATEGORIES.map((c) => (
+        <a class="card" href={`/category/${c.slug}/`}><h3>{c.h1}</h3><p>{c.description}</p><span class="count">{PRODUCTS.filter((p) => p.cat === c.slug).length} tools</span></a>
+      ))}
+    </div>
+  </div>
+</Base>

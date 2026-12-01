@@ -1,0 +1,17 @@
+---
+import type { Product } from '../data/products';
+import { inr } from '../data/site';
+interface Props { p: Product }
+const { p } = Astro.props;
+---
+<a class="card prod-card" href={`/products/${p.slug}/`}>
+  {p.flagship && <span class="pill pill-saffron">Top pick</span>}
+  <h3 style="margin-top:6px">{p.short}</h3>
+  <p>{p.tagline}</p>
+  <div class="meta">
+    {p.price > 0
+      ? <span class="price-tag"><span class="inr">≈{inr(p.price)}</span> <span class="small muted">(${p.price})</span></span>
+      : <span class="price-tag inr">Free</span>}
+    <span class="small" style="color:var(--green)">Details →</span>
+  </div>
+</a>

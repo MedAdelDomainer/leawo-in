@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+const title = 'Privacy Policy';
+const desc = 'Privacy policy of Leawo.in: what data we collect, how we use it and your rights.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Privacy', href: '/privacy/' }]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>Privacy policy</h1>
+    <p class="meta-line">Last updated: 1 December 2026</p>
+    <h2>Data we collect</h2>
+    <p>This website does not use advertising cookies. If you use our contact form, we receive the information you enter (name, email, message) through the Web3Forms service, solely to answer your request.</p>
+    <h2>Affiliate links</h2>
+    <p>When you click an affiliate link, you leave our site. 2Checkout (Avangate/Verifone) and Leawo may set cookies to attribute your purchase. Their own privacy policies apply.</p>
+    <h2>Hosting and logs</h2>
+    <p>The site is hosted on GitHub Pages, which may process technical data such as IP addresses for security and operation.</p>
+    <h2>Your rights</h2>
+    <p>Under India’s Digital Personal Data Protection Act, 2023 and other applicable laws, you can ask us to access, correct or delete personal data you sent via the contact form. <a href="/contact/">Contact us</a>.</p>
+  </div>
+</Base>

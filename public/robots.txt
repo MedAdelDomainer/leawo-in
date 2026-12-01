@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leawo.in/sitemap-index.xml

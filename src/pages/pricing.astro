@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { PRODUCTS, type Product } from '../data/products';
+import { CATEGORIES } from '../data/categories';
+import { aff, inr, INR_RATE, GST_NOTE, LINKS } from '../data/site';
+import { faqSchema, webPageSchema } from '../lib/schema';
+const title = 'Leawo Price in India (2026) — All Products in ₹';
+const desc = `Leawo prices in Indian rupees for every product: Prof. Media ≈${inr(229.95)}, Blu-ray Ripper ≈${inr(44.95)}, DVD Ripper ≈${inr(29.95)}. GST, payment from India and saving tips.`;
+const paid = PRODUCTS.filter((p) => p.price > 0);
+const faqs = [
+  { q: 'Does Leawo charge in rupees?', a: `Leawo’s store lists prices in US dollars. Depending on your location, the 2Checkout checkout may show a local-currency estimate, but your bank ultimately converts the dollar amount. We use ₹${INR_RATE}/$ for the estimates on this site.` },
+  { q: 'Is GST charged on Leawo purchases in India?', a: 'Foreign sellers of digital services to Indian consumers are generally required to charge 18% GST (OIDAR rules). Check the checkout summary for the exact tax line.' },
+  { q: 'Why was my card declined?', a: 'Most Indian debit and credit cards have international online transactions disabled by default. Enable “international usage / e-commerce” in your bank app, then retry. Your bank may also add a foreign-currency markup (often 1–3.5%).' },
+  { q: 'What is the cheapest way to buy several Leawo tools?', a: 'If you need three or more disc tools, Prof. Media 13 usually costs less than separate licences. Also check the coupon page for current discounts.' },
+  { q: 'Is there a refund policy?', a: 'Leawo publishes a refund policy on its website. Read it before buying, and test the free trial first so you know the software works with your files.' },
+];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Prices in ₹', href: '/pricing/' }]} schema={[webPageSchema(title, desc, '/pricing/'), faqSchema(faqs)]}>
+  <div class="wrap" style="margin-top:28px">
+    <div class="narrow">
+      <h1>Leawo price in India: every product in rupees</h1>
+      <p class="lead muted">Leawo sells in US dollars. This table converts the official list prices to rupees at about ₹{INR_RATE} per dollar so you can compare quickly. {GST_NOTE}</p>
+    </div>
+    {CATEGORIES.map((c) => {
+      const rows: Product[] = paid.filter((p) => p.cat === c.slug);
+      return rows.length > 0 && (
+        <section>
+          <h2>{c.name}</h2>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Product</th><th>USD</th><th>≈ INR</th><th>Platforms</th><th></th></tr></thead>
+            <tbody>{rows.map((p) => (
+              <tr>
+                <td><a href={`/products/${p.slug}/`}>{p.name}</a></td>
+                <td>${p.price}{p.old && <> <s class="muted small">${p.old}</s></>}</td>
+                <td class="inr">{inr(p.price)}</td>
+                <td class="small">{p.platforms}</td>
+                <td><a href={aff(p.path, p.sub ?? 'www')} rel="sponsored nofollow noopener" target="_blank">Buy / trial ↗</a></td>
+              </tr>
+            ))}</tbody>
+          </table></div>
+        </section>
+      );
+    })}
+    <div class="narrow prose">
+      <h2>How to pay for Leawo from India</h2>
+      <ol>
+        <li>Open the product page on the official site through our link and click <em>Buy Now</em>.</li>
+        <li>At the 2Checkout (Verifone) checkout, choose card or another offered method.</li>
+        <li>Make sure your card allows international online transactions (bank app → card settings).</li>
+        <li>Check the tax line (GST) and total, then pay. The licence key arrives by email.</li>
+      </ol>
+      <h2>Ways to save</h2>
+      <ul>
+        <li>Buy only the module you need rather than a bundle you will not use.</li>
+        <li>Choose a bundle (Prof. Media, PhotoIns, CleverGet All-In-One) when you need 3+ tools.</li>
+        <li>Watch for seasonal promotions (Diwali, Black Friday, New Year) and our <a href="/coupon/">coupon page</a>.</li>
+        <li>Use a card with low forex markup.</li>
+      </ul>
+      <FAQ items={faqs} />
+    </div>
+    <CTA href={LINKS.store} label="Open the official Leawo store" title="See today’s official prices" text="Promotions change often — the official store shows the current price before you pay." />
+  </div>
+</Base>

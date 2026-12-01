@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { CATEGORIES, type Category } from '../../data/categories';
+import { PRODUCTS } from '../../data/products';
+import { aff, inr } from '../../data/site';
+import { faqSchema, itemListSchema, webPageSchema } from '../../lib/schema';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: Category };
+const path = `/category/${c.slug}/`;
+const items = PRODUCTS.filter((p) => p.cat === c.slug);
+const guides = (await getCollection('guides')).filter((g) => (g.data.related ?? []).some((r) => items.some((i) => i.slug === r))).slice(0, 6);
+---
+<Base title={c.title} description={c.description} crumbs={[{ name: 'Best for…', href: '/category/' }, { name: c.name, href: path }]}
+  schema={[webPageSchema(c.title, c.description, path, 'CollectionPage'), itemListSchema(c.h1, items.map((p) => ({ name: p.name, href: `/products/${p.slug}/` }))), faqSchema(c.faqs)]}>
+  <div class="wrap" style="margin-top:28px">
+    <div class="narrow">
+      <span class="eyebrow">Buying guide · India</span>
+      <h1>{c.h1}</h1>
+      {c.intro.map((t) => <p class="prose">{t}</p>)}
+    </div>
+    <h2>Compared: Leawo {c.name.toLowerCase()}</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tool</th><th>Best for</th><th>Platforms</th><th>Approx. price</th><th></th></tr></thead>
+        <tbody>
+          {items.map((p) => (
+            <tr>
+              <td><a href={`/products/${p.slug}/`}><strong>{p.short}</strong></a></td>
+              <td>{p.bestFor}</td>
+              <td class="small">{p.platforms}</td>
+              <td class="inr">{p.price > 0 ? `≈${inr(p.price)}` : 'Free'}</td>
+              <td><a href={aff(p.path, p.sub ?? 'www')} rel="sponsored nofollow noopener" target="_blank">Official site ↗</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="grid grid-3">{items.map((p) => <ProductCard p={p} />)}</div>
+    <div class="narrow">
+      <h2>Tips before you buy</h2>
+      <ul class="check">{c.tips.map((t) => <li>{t}</li>)}</ul>
+      {guides.length > 0 && (<><h2>Related guides</h2><ul>{guides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}</ul></>)}
+      <FAQ items={c.faqs} />
+    </div>
+    <CTA />
+  </div>
+</Base>

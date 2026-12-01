@@ -1,0 +1,169 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, PROMO, LINKS } from '../data/site';
+import { CATEGORIES } from '../data/categories';
+import { PRODUCTS } from '../data/products';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  image?: string;
+  crumbs?: Crumb[];
+  schema?: object[];
+  noindex?: boolean;
+  published?: string;
+  modified?: string;
+}
+const { title, description, type = 'website', image = '/og-default.png', crumbs = [], schema = [], noindex = false, published, modified } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const ogImage = new URL(image, SITE.url).href;
+const path = Astro.url.pathname;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url + '/',
+  logo: `${SITE.url}/logo.png`,
+  areaServed: 'IN',
+};
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE.url}/#website`,
+  name: SITE.name,
+  alternateName: SITE.domain,
+  url: SITE.url + '/',
+  inLanguage: SITE.lang,
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+const breadcrumb = crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ name: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: new URL(c.href, SITE.url).href,
+      })),
+    }
+  : null;
+const allSchema = [org, website, ...(breadcrumb ? [breadcrumb] : []), ...schema];
+const fullTitle = path === '/' || title.length > 48 ? title : `${title} | ${SITE.domain}`;
+const topProducts = ['prof-media', 'blu-ray-ripper', 'dvd-ripper', 'video-converter', 'dvd-creator', 'cleverget', 'photoins'].map((s) => PRODUCTS.find((p) => p.slug === s)!);
+---
+<!doctype html>
+<html lang={SITE.lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  {!noindex && <link rel="alternate" hreflang="en-IN" href={canonical} />}
+  {!noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  <meta name="geo.region" content="IN" />
+  <meta name="theme-color" content="#1f3c88" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={SITE.domain} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={SITE.locale} />
+  {published && <meta property="article:published_time" content={published} />}
+  {modified && <meta property="article:modified_time" content={modified} />}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <div class="indep">Independent guide for India · Not the official Leawo website · <a href="/affiliate-disclosure/">Affiliate disclosure</a></div>
+  {PROMO.enabled && (
+    <div class="promo">
+      Leawo offer for India: <strong>{PROMO.percent}% off</strong> with code <strong>{PROMO.code}</strong> until {PROMO.until} —
+      <a href="/coupon/">how to use it</a>
+    </div>
+  )}
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Leawo India Guide — home">
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3c88"/><circle cx="32" cy="32" r="16" fill="none" stroke="#ff9933" stroke-width="5"/><path d="M27 23l13 9-13 9z" fill="#fff"/></svg>
+        <span>Leawo<b>.in</b> <small class="muted" style="font-weight:500;font-size:.78rem">India Guide</small></span>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="const n=document.getElementById('nav');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
+      <nav class="nav" id="nav" aria-label="Main">
+        {NAV.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a class="btn btn-primary btn-sm" href={LINKS.home} rel="sponsored nofollow noopener" target="_blank">Free trial</a>
+      </nav>
+    </div>
+  </header>
+
+  {crumbs.length > 0 && (
+    <nav class="crumbs wrap" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}
+      </ol>
+    </nav>
+  )}
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="/" style="color:#fff"><span>Leawo<b style="color:var(--amber)">.in</b></span></a>
+          <p style="margin-top:12px">Independent guide to Leawo DVD, Blu-ray, video and photo software for users in India — prices in rupees, honest pros and cons, and step-by-step guides.</p>
+          <p class="small">Leawo.in is not owned or operated by Leawo Software Co., Ltd. “Leawo” is a trademark of its owner. We may earn a commission when you buy through our links, at no extra cost to you. <a href="/affiliate-disclosure/">Learn more</a>.</p>
+        </div>
+        <div>
+          <h4>Popular software</h4>
+          <ul>
+            {topProducts.map((p) => <li><a href={`/products/${p.slug}/`}>{p.short}</a></li>)}
+            <li><a href="/products/">All Leawo software →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Best for…</h4>
+          <ul>
+            {CATEGORIES.slice(0, 7).map((c) => <li><a href={`/category/${c.slug}/`}>{c.name}</a></li>)}
+            <li><a href="/category/">All categories →</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/leawo-review/">Leawo review</a></li>
+            <li><a href="/pricing/">Leawo price in India</a></li>
+            <li><a href="/coupon/">Leawo coupon</a></li>
+            <li><a href="/free-download/">Free download & trial</a></li>
+            <li><a href="/alternatives/">Alternatives</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href="/about/">About</a> · <a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        © {new Date().getFullYear()} {SITE.domain} · Independent affiliate site, not affiliated with or endorsed by Leawo Software ·
+        <a href="/affiliate-disclosure/">Affiliate disclosure</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

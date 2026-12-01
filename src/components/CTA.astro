@@ -1,0 +1,17 @@
+---
+import { LINKS, PROMO } from '../data/site';
+interface Props { title?: string; text?: string; href?: string; label?: string }
+const {
+  title = 'Try Leawo free before you buy',
+  text = 'Download the official trial from Leawo, test it on your own files, then upgrade only if it works for you.',
+  href = LINKS.home,
+  label = 'Visit official Leawo site',
+} = Astro.props;
+---
+<div class="cta-box">
+  <div>
+    <h2>{title}</h2>
+    <p>{text}{PROMO.enabled && <> Use code <strong>{PROMO.code}</strong> for {PROMO.percent}% off.</>}</p>
+  </div>
+  <a class="btn btn-primary" href={href} rel="sponsored nofollow noopener" target="_blank">{label} →</a>
+</div>

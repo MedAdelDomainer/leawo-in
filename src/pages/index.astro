@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { LINKS, inr, INR_RATE } from '../data/site';
+import { PRODUCTS, bySlug } from '../data/products';
+import { CATEGORIES } from '../data/categories';
+import { faqSchema, itemListSchema } from '../lib/schema';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('guides')).sort((a, b) => +b.data.updated - +a.data.updated).slice(0, 6);
+const picks = ['prof-media', 'blu-ray-ripper', 'dvd-ripper', 'video-converter', 'dvd-creator', 'cleverget', 'photoins', 'powerpoint-to-video-pro', 'blu-ray-player'].map((s) => bySlug(s)!);
+const pm = bySlug('prof-media')!;
+
+const faqs = [
+  { q: 'Is Leawo.in the official Leawo website?', a: 'No. Leawo.in is an independent guide for users in India. The official developer is Leawo Software Co., Ltd. at leawo.org. We link to the official site and may earn a commission on purchases, at no extra cost to you.' },
+  { q: 'What is the price of Leawo software in India?', a: `Leawo sells in US dollars. Single tools such as DVD Ripper or Video Converter cost $29.95 (≈${inr(29.95)}), Blu-ray Ripper $44.95 (≈${inr(44.95)}) and the Prof. Media 13 bundle $229.95 (≈${inr(229.95)}), at about ₹${INR_RATE} per dollar. GST may be added at checkout.` },
+  { q: 'Can I pay for Leawo from India?', a: 'Yes. Orders are processed by 2Checkout (Verifone). Use a credit or debit card enabled for international online transactions; PayPal may also be offered at checkout.' },
+  { q: 'Is Leawo safe to download?', a: 'The installers from the official leawo.org website are what we recommend. Avoid “cracked” or “full version free” downloads, which are a common source of malware in India.' },
+  { q: 'Which Leawo product should I buy?', a: 'Buy Prof. Media if you need many disc tools; DVD Ripper or Blu-ray Ripper if you only convert discs to MP4; DVD Creator to burn wedding videos; Video Converter for everyday file conversion; PhotoIns for AI photo restoration.' },
+  { q: 'Does Leawo work with Indian DVD and Blu-ray regions?', a: 'India is DVD region 5 and Blu-ray region C. Leawo’s disc tools can play and convert region-coded discs you own from other regions, according to Leawo.' },
+];
+const desc = 'Independent Leawo guide for India: Prof. Media, Blu-ray Ripper, DVD Creator, Video Converter and CleverGet compared, with prices in rupees, honest reviews and free trial links.';
+---
+<Base title="Leawo India 2026: Prices in ₹, Reviews & Free Download" description={desc}
+  schema={[faqSchema(faqs), itemListSchema('Leawo software for India', PRODUCTS.map((p) => ({ name: p.name, href: `/products/${p.slug}/` })))]}>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">🇮🇳 Leawo guide for India · Updated December 2026</span>
+      <h1>Leawo software in India — <span class="hl">prices in ₹</span>, honest reviews &amp; the right tool for your job</h1>
+      <p class="lead">Rip DVDs and Blu-rays to MP4, burn wedding videos to DVD, convert files for WhatsApp, restore old photos with AI. We explain which Leawo program fits, what it really costs in rupees and how to try it free.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href={LINKS.home} rel="sponsored nofollow noopener" target="_blank">Try Leawo free →</a>
+        <a class="btn btn-ghost" href="/pricing/">See all prices in ₹</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>25+</b><span>Leawo tools reviewed for Indian users</span></div>
+        <div class="stat"><b>{inr(29.95)}</b><span>starting price (approx., single tool)</span></div>
+        <div class="stat"><b>180+</b><span>video &amp; audio formats (Leawo figure)</span></div>
+        <div class="stat"><b>Win + Mac</b><span>Windows 7–11 and macOS, incl. Apple silicon</span></div>
+      </div>
+      <p class="disclosure">Independent site, not operated by Leawo. We may earn a commission from purchases made via our links. <a href="/affiliate-disclosure/">Disclosure</a>.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Which Leawo software do you need?</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>I want to…</th><th>Best Leawo tool</th><th>Approx. price</th></tr></thead>
+        <tbody>
+          <tr><td>Convert old DVDs to MP4</td><td><a href="/products/dvd-ripper/">DVD Ripper</a></td><td>{inr(29.95)}</td></tr>
+          <tr><td>Rip Blu-rays (incl. imported Region A/B discs)</td><td><a href="/products/blu-ray-ripper/">Blu-ray Ripper</a></td><td>{inr(44.95)}</td></tr>
+          <tr><td>Burn wedding / function videos to DVD</td><td><a href="/products/dvd-creator/">DVD Creator</a></td><td>{inr(29.95)}</td></tr>
+          <tr><td>Do everything with discs (rip, copy, burn, 4K)</td><td><a href="/products/prof-media/">Prof. Media 13</a></td><td>{inr(229.95)}</td></tr>
+          <tr><td>Convert/compress videos for WhatsApp &amp; portals</td><td><a href="/products/video-converter/">Video Converter</a></td><td>{inr(29.95)}</td></tr>
+          <tr><td>Save online videos for offline viewing</td><td><a href="/products/cleverget/">CleverGet</a></td><td>{inr(79.95)}</td></tr>
+          <tr><td>Restore old photos / white-background product photos</td><td><a href="/products/photoins/">PhotoIns</a></td><td>{inr(79.95)}</td></tr>
+          <tr><td>Turn PowerPoint lessons into video</td><td><a href="/products/powerpoint-to-video-pro/">PPT to Video Pro</a></td><td>{inr(44.95)}</td></tr>
+          <tr><td>Play Blu-rays on Windows 11 for free</td><td><a href="/products/blu-ray-player/">Free Blu-ray Player</a></td><td>Free</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Rupee prices are approximate (≈₹{INR_RATE}/$), before GST. Leawo bills in USD — see <a href="/pricing/">pricing &amp; payment from India</a>.</p>
+  </section>
+
+  <div class="section-alt">
+    <div class="wrap">
+      <h2 style="margin-top:0">Top Leawo picks for India</h2>
+      <div class="grid grid-3">{picks.map((p) => <ProductCard p={p} />)}</div>
+      <p style="margin-top:16px"><a href="/products/">See all {PRODUCTS.length} Leawo programs →</a></p>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <h2>Our flagship pick: {pm.name}</h2>
+    <div class="grid grid-2">
+      <div>
+        <p>{pm.summary}</p>
+        <ul class="check">{pm.features.slice(0, 5).map((f) => <li>{f}</li>)}</ul>
+        <div class="btns">
+          <a class="btn btn-green" href="/products/prof-media/">Prof. Media review &amp; price</a>
+          <a class="btn btn-ghost" href="/leawo-review/">Full Leawo review</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Why it matters in India</h3>
+        <ul class="check" style="margin-top:12px">{pm.india.map((u) => <li>{u}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Browse by need</h2>
+    <div class="grid grid-4">
+      {CATEGORIES.map((c) => (
+        <a class="card" href={`/category/${c.slug}/`}><h3>{c.name}</h3><p>{c.description.slice(0, 95)}…</p></a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Buying Leawo from India in 3 steps</h2>
+    <div class="grid grid-3 steps">
+      <div class="card"><h3>Test the free trial</h3><p>Download from the official Leawo site and test on one of your own discs or files.</p></div>
+      <div class="card"><h3>Pick the right licence</h3><p>Single tool or bundle — compare on our <a href="/pricing/">₹ price page</a>.</p></div>
+      <div class="card"><h3>Pay by international card</h3><p>Checkout via 2Checkout. Enable international e-commerce on your card in your bank app first.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>Latest guides</h2>
+    <div class="grid grid-3">
+      {posts.map((p) => <a class="card" href={`/guides/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.description}</p></a>)}
+    </div>
+    <p style="margin-top:16px"><a href="/guides/">All guides →</a></p>
+  </section>
+
+  <div class="wrap narrow"><FAQ items={faqs} /></div>
+  <div class="wrap"><CTA /></div>
+</Base>

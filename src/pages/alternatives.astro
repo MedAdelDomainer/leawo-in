@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { inr } from '../data/site';
+import { faqSchema, webPageSchema } from '../lib/schema';
+const title = 'Leawo Alternatives in India: HandBrake, MakeMKV, DVDFab & more';
+const desc = 'Leawo vs HandBrake, MakeMKV, DVDFab, WinX DVD Ripper and VLC — which DVD/Blu-ray and video tool suits Indian users and budgets.';
+const faqs = [
+  { q: 'What is the best free alternative to Leawo?', a: 'HandBrake (free, open source) is excellent for converting unprotected videos and home DVDs. VLC plays most files and DVDs. Neither burns menu-driven DVDs like Leawo DVD Creator.' },
+  { q: 'Leawo or DVDFab?', a: 'Both cover similar disc tasks. DVDFab is generally positioned as more advanced and is usually more expensive; Leawo is simpler and often cheaper as a bundle. Compare current prices and trials.' },
+  { q: 'Is MakeMKV better than Leawo Blu-ray Ripper?', a: 'MakeMKV produces lossless MKV files quickly but does not compress to MP4 or burn discs. Many users combine MakeMKV with HandBrake; Leawo does it in one program.' },
+];
+const rows = [
+  { n: 'Leawo Prof. Media', price: `≈${inr(229.95)} (bundle)`, rip: 'Yes', burn: 'Yes, with menus', conv: 'Yes', note: 'All-in-one, Win + Mac' },
+  { n: 'HandBrake', price: 'Free', rip: 'Unprotected discs only', burn: 'No', conv: 'Yes', note: 'Open source, technical presets' },
+  { n: 'MakeMKV', price: 'Free beta / paid', rip: 'Yes (MKV only)', burn: 'No', conv: 'No', note: 'Lossless MKV, pair with HandBrake' },
+  { n: 'DVDFab', price: 'Paid (modules)', rip: 'Yes', burn: 'Yes', conv: 'Yes', note: 'Advanced, generally pricier' },
+  { n: 'WinX DVD Ripper', price: 'Paid', rip: 'DVD only', burn: 'No', conv: 'Partly', note: 'Fast DVD ripping' },
+  { n: 'VLC', price: 'Free', rip: 'Basic', burn: 'No', conv: 'Basic', note: 'Player first, limited Blu-ray' },
+];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Alternatives', href: '/alternatives/' }]} schema={[webPageSchema(title, desc, '/alternatives/'), faqSchema(faqs)]}>
+  <div class="wrap" style="margin-top:28px">
+    <div class="narrow">
+      <h1>Leawo alternatives for Indian users</h1>
+      <p class="lead muted">Leawo is not the only option. Here is an honest comparison with free and paid tools, so you spend rupees only where it makes sense.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Tool</th><th>Price</th><th>Rip discs</th><th>Burn DVD/Blu-ray</th><th>Convert files</th><th>Notes</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><td><strong>{r.n}</strong></td><td>{r.price}</td><td>{r.rip}</td><td>{r.burn}</td><td>{r.conv}</td><td class="small">{r.note}</td></tr>)}</tbody>
+    </table></div>
+    <p class="small muted">Feature summary based on each vendor’s public information, December 2026. Check current versions before deciding.</p>
+    <div class="narrow prose">
+      <h2>When to choose Leawo</h2>
+      <ul>
+        <li>You need to <strong>burn</strong> DVDs/Blu-rays with menus (wedding and event videos).</li>
+        <li>You own <strong>region-coded or commercial</strong> discs and want one simple tool.</li>
+        <li>You prefer one installer for rip + copy + burn + convert.</li>
+      </ul>
+      <h2>When a free tool is enough</h2>
+      <ul>
+        <li>You only convert unprotected MP4/MKV files → HandBrake.</li>
+        <li>You only want to watch files → VLC.</li>
+        <li>You want lossless MKV backups and don’t mind two programs → MakeMKV + HandBrake.</li>
+      </ul>
+      <p>Still unsure? Read our <a href="/leawo-review/">full Leawo review</a> or compare <a href="/pricing/">Leawo prices in ₹</a>.</p>
+      <FAQ items={faqs} />
+    </div>
+    <CTA />
+  </div>
+</Base>

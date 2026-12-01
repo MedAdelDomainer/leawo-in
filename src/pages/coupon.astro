@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { PROMO, LINKS, inr } from '../data/site';
+import { faqSchema, webPageSchema } from '../lib/schema';
+const title = 'Leawo Coupon Code India (December 2026) — Verified Offers';
+const desc = 'Working Leawo coupon codes and discounts for Indian buyers: how to apply a code at checkout, current offers on Prof. Media, Blu-ray Ripper and CleverGet.';
+const faqs = [
+  { q: 'Is there a Leawo coupon code for India?', a: PROMO.enabled ? `Yes: use ${PROMO.code} for ${PROMO.percent}% off until ${PROMO.until}.` : 'We publish exclusive codes here when they are available. Leawo also runs frequent official discounts, already shown on its store prices.' },
+  { q: 'Where do I enter a Leawo coupon?', a: 'On the 2Checkout order page, look for “Have a discount coupon?” or a similar field, paste the code and click Apply before paying.' },
+  { q: 'Why does my Leawo coupon not work?', a: 'Codes can expire, apply only to certain products, or not combine with an ongoing sale. Check the product and date, and copy the code without spaces.' },
+  { q: 'When are the biggest Leawo discounts?', a: 'Typically around Black Friday, Christmas/New Year and other seasonal sales. Bundles like Prof. Media are often discounted.' },
+];
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Coupon', href: '/coupon/' }]} schema={[webPageSchema(title, desc, '/coupon/'), faqSchema(faqs)]}>
+  <div class="wrap narrow" style="margin-top:28px">
+    <h1>Leawo coupon code for India</h1>
+    <p class="meta-line">Checked December 2026</p>
+    {PROMO.enabled ? (
+      <div class="cta-box" style="grid-template-columns:1fr">
+        <div>
+          <h2>{PROMO.percent}% off Leawo software</h2>
+          <p>Code: <strong style="font-size:1.4rem;letter-spacing:.05em;background:#fff;color:var(--ink);padding:4px 12px;border-radius:8px">{PROMO.code}</strong> · valid until {PROMO.until}</p>
+        </div>
+        <a class="btn btn-primary" href={LINKS.store} rel="sponsored nofollow noopener" target="_blank">Use the code on the official store →</a>
+      </div>
+    ) : (
+      <div class="notice">
+        <strong>No exclusive code active right now.</strong> Leawo’s official store already shows reduced prices on several bundles — for example Prof. Media 13 at $229.95 instead of $389.88 (≈{inr(229.95)} instead of ≈{inr(389.88)}). Check back here: we publish India-specific codes when we get them.
+        <div class="btns" style="margin-bottom:0"><a class="btn btn-primary btn-sm" href={LINKS.store} rel="sponsored nofollow noopener" target="_blank">See current Leawo deals →</a></div>
+      </div>
+    )}
+    <div class="prose">
+      <h2>How to apply a Leawo coupon</h2>
+      <ol>
+        <li>Open the product through our link and click <em>Buy Now</em>.</li>
+        <li>On the 2Checkout page, find the coupon / discount field.</li>
+        <li>Paste the code, click <em>Apply</em> and check the new total.</li>
+        <li>Complete payment with an internationally enabled card.</li>
+      </ol>
+      <h2>Avoid fake “Leawo free key” sites</h2>
+      <p>Pages offering free registration codes, cracks or keygens are not real discounts. They often carry malware and the keys get blacklisted. A legitimate licence is cheaper than repairing an infected PC.</p>
+      <h2>Best-value Leawo deals</h2>
+      <ul>
+        <li><a href="/products/prof-media/">Prof. Media 13</a> — 16 disc tools in one licence</li>
+        <li><a href="/products/photoins/">PhotoIns</a> — 3 AI photo tools bundled</li>
+        <li><a href="/products/dvd-ripper/">DVD Ripper</a> — cheapest way to convert DVDs</li>
+      </ul>
+      <FAQ items={faqs} />
+    </div>
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>

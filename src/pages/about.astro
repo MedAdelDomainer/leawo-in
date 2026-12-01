@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { webPageSchema } from '../lib/schema';
+const title = 'About Leawo.in';
+const desc = 'Who runs Leawo.in, how we review Leawo software for Indian users and how the site is funded.';
+---
+<Base title={title} description={desc} crumbs={[{ name: 'About', href: '/about/' }]} schema={[webPageSchema(title, desc, '/about/', 'AboutPage')]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>About Leawo.in</h1>
+    <p>Leawo.in is an <strong>independent guide</strong> that helps people in India choose and use Leawo multimedia software. We are not Leawo Software Co., Ltd. and we do not sell licences ourselves: purchases and downloads always happen on the official Leawo website.</p>
+    <h2>What we do</h2>
+    <ul>
+      <li>Explain each Leawo product in plain language, with Indian use cases.</li>
+      <li>Convert official dollar prices to approximate rupee prices.</li>
+      <li>Publish step-by-step guides for common jobs such as DVD to MP4 or wedding DVDs.</li>
+      <li>Point out limits, free alternatives and legal considerations.</li>
+    </ul>
+    <h2>How we are funded</h2>
+    <p>Some links are affiliate links (via 2Checkout/Avangate). If you buy after clicking, we may earn a commission at no extra cost to you. It never changes the price you pay. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <h2>Corrections</h2>
+    <p>Prices and features change. If you spot an error, please <a href="/contact/">contact us</a>.</p>
+  </div>
+</Base>

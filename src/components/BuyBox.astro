@@ -1,0 +1,21 @@
+---
+import type { Product } from '../data/products';
+import { aff, inr, GST_NOTE, PROMO } from '../data/site';
+interface Props { p: Product }
+const { p } = Astro.props;
+const link = aff(p.path, p.sub ?? 'www');
+---
+<div class="side-cta">
+  <strong>{p.name}</strong>
+  {p.price > 0 ? (
+    <>
+      <p class="price-tag" style="margin:10px 0 2px"><span class="inr">≈{inr(p.price)}</span>{p.old && <s>≈{inr(p.old)}</s>}</p>
+      <p class="small muted" style="margin:0 0 12px">List price ${p.price}{p.old ? ` (was $${p.old})` : ''}. {GST_NOTE}</p>
+    </>
+  ) : <p class="price-tag inr" style="margin:10px 0">Free download</p>}
+  {PROMO.enabled && p.price > 0 && <p class="small"><strong>{PROMO.percent}% off</strong> with code <strong>{PROMO.code}</strong></p>}
+  <div class="btns" style="margin:10px 0 0;flex-direction:column">
+    <a class="btn btn-primary btn-sm" href={link} rel="sponsored nofollow noopener" target="_blank">{p.price > 0 ? 'Check price & free trial' : 'Download from Leawo'}</a>
+  </div>
+  <p class="small muted" style="margin:10px 0 0">{p.platforms}</p>
+</div>

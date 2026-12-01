@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import { PRODUCTS } from '../data/products';
+import { aff, LINKS } from '../data/site';
+import { faqSchema, webPageSchema, howToSchema } from '../lib/schema';
+const title = 'Leawo Free Download for Windows 11 & Mac — Safe Official Guide';
+const desc = 'How to download Leawo safely from the official site, what each free trial includes, which Leawo tools are fully free, and why to avoid cracked versions.';
+const steps = ['Open the Leawo product page through the link on this page.', 'Click “Free Download” for Windows or Mac.', 'Run the installer and accept only the components you want.', 'Launch the program and test it on one of your own files.', 'If it works for you, click “Buy Now” inside the app or on the site and register the key.'];
+const faqs = [
+  { q: 'Is there a Leawo full version free download?', a: 'Only the Blu-ray Player and Free Screen Recorder are fully free. Paid tools offer trials. “Full version free” downloads on other sites are cracked and risky.' },
+  { q: 'Does Leawo work on Windows 11?', a: 'Yes. Leawo lists support for Windows 7, 8, 8.1, 10 and 11.' },
+  { q: 'How big is the download?', a: 'Prof. Media’s installer is around 186 MB according to Leawo; single tools are smaller.' },
+];
+const free = PRODUCTS.filter((p) => p.price === 0);
+const trials = PRODUCTS.filter((p) => p.price > 0).slice(0, 12);
+---
+<Base title={title} description={desc} crumbs={[{ name: 'Free download', href: '/free-download/' }]} schema={[webPageSchema(title, desc, '/free-download/'), howToSchema('How to download and install Leawo safely', steps), faqSchema(faqs)]}>
+  <div class="wrap narrow prose" style="margin-top:28px">
+    <h1>Leawo free download: the safe way</h1>
+    <p class="lead muted">Download Leawo only from the official website. Here is how, what is free, and what the trials let you do.</p>
+    <h2>How to download and install Leawo</h2>
+    <ol>{steps.map((s) => <li>{s}</li>)}</ol>
+    <div class="btns"><a class="btn btn-primary" href={LINKS.home} rel="sponsored nofollow noopener" target="_blank">Go to the official Leawo site →</a></div>
+    <h2>Completely free Leawo tools</h2>
+    <ul>{free.map((p) => <li><a href={`/products/${p.slug}/`}>{p.name}</a> — {p.tagline}</li>)}<li>Leawo Free Screen Recorder — basic screen capture</li></ul>
+    <h2>Free trials of paid tools</h2>
+    <ul>{trials.map((p) => <li><a href={aff(p.path, p.sub ?? 'www')} rel="sponsored nofollow noopener" target="_blank">{p.name} trial</a> — <a href={`/products/${p.slug}/`}>our review</a></li>)}</ul>
+    <h2>Why you should avoid “Leawo crack” downloads</h2>
+    <p>Cracked installers and keygens are among the most common ways Windows PCs get infected with trojans, adware and crypto-miners. They also break with updates and give you no support. In India, distributing or using cracked software also infringes copyright.</p>
+    <FAQ items={faqs} />
+  </div>
+  <div class="wrap"><CTA /></div>
+</Base>
